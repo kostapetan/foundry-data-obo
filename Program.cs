@@ -20,7 +20,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapPost("/weather-forecast", async (HttpContext context, IConfiguration configuration) =>
+app.MapPost("/run-agent", async (HttpContext context, IConfiguration configuration) =>
 {
     string? originalToken = ExtractBearerToken(context);
 
@@ -36,6 +36,8 @@ app.MapPost("/weather-forecast", async (HttpContext context, IConfiguration conf
     var projectClient = new AIProjectClient(endpoint, new OnBehalfOfCredential(tenantId, clientId, clientSecret, originalToken));
 
     PersistentAgentsClient agentClient = projectClient.GetPersistentAgentsClient();
+
+    // try with many fabric agents!
 
     MicrosoftFabricToolDefinition fabricTool = new(
             new FabricDataAgentToolParameters(
